@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Notes API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8000" }
+  ],
+  "paths": {
+    "/api/notes": {
+      "post": {
+        "operationId": "createNote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NoteIn" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NoteOut" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notes/{note_id}": {
+      "parameters": [
+        {
+          "name": "note_id",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer" }
+        }
+      ],
+      "get": {
+        "operationId": "readNote",
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NoteOut" }
+              }
+            }
+          },
+          "404": { "description": "not found" }
+        }
+      },
+      "put": {
+        "operationId": "updateNote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NoteUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NoteOut" }
+              }
+            }
+          },
+          "404": { "description": "not found" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteNote",
+        "responses": {
+          "200": { "description": "deleted" },
+          "404": { "description": "not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NoteIn": {
+        "type": "object",
+        "required": ["body"],
+        "properties": {
+          "body": { "type": "string" }
+        }
+      },
+      "NoteOut": {
+        "type": "object",
+        "required": ["id", "body", "checksum"],
+        "properties": {
+          "id": { "type": "integer" },
+          "body": { "type": "string" },
+          "checksum": { "type": "string" }
+        }
+      },
+      "NoteUpdate": {
+        "type": "object",
+        "required": ["body", "checksum"],
+        "properties": {
+          "body": { "type": "string" },
+          "checksum": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+
+
+
